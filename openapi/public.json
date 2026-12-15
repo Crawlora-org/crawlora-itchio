@@ -1,0 +1,2927 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "itchio.BrowseGroup": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "$ref": "#/definitions/itchio.BrowseOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.BrowseOption": {
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "selected": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.BrowseOptions": {
+      "properties": {
+        "classification": {
+          "type": "string"
+        },
+        "current_facets": {
+          "type": "object"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/itchio.BrowseGroup"
+          },
+          "type": "array"
+        },
+        "open_tag_vocabulary": {
+          "type": "boolean"
+        },
+        "path": {
+          "type": "string"
+        },
+        "sorts": {
+          "items": {
+            "$ref": "#/definitions/itchio.BrowseOption"
+          },
+          "type": "array"
+        },
+        "tags_endpoint": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.BrowseOptionsResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/itchio.BrowseOptions"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.Bundle": {
+      "properties": {
+        "actual_price": {
+          "description": "ActualPrice is the native current price in the currency's minor unit.",
+          "type": "integer"
+        },
+        "can_be_bought": {
+          "type": "boolean"
+        },
+        "classification_names": {
+          "description": "ClassificationNames maps native classification codes to labels.",
+          "type": "object"
+        },
+        "end_date": {
+          "type": "string"
+        },
+        "extras": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "games": {
+          "description": "Games is the bundle's complete native contents feed (id, title, url,\nshort_text, user, price, cover, tags, classification, bundle_game\nposition/created_at, platforms, flag ...), in source order.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "games_url": {
+          "type": "string"
+        },
+        "goal": {
+          "$ref": "#/definitions/itchio.SaleGoal"
+        },
+        "group_noun": {
+          "type": "string"
+        },
+        "host_text": {
+          "type": "string"
+        },
+        "hosts": {
+          "items": {
+            "$ref": "#/definitions/itchio.Link"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "includes_text": {
+          "type": "string"
+        },
+        "num_items": {
+          "type": "integer"
+        },
+        "path": {
+          "type": "string"
+        },
+        "price_text": {
+          "type": "string"
+        },
+        "rate_text": {
+          "type": "string"
+        },
+        "register_hit_url": {
+          "description": "RegisterHitURL is the signed page-view callback URL init_Bundle carries.\nIt is returned as data only; this API never requests it.",
+          "type": "string"
+        },
+        "regular_text": {
+          "type": "string"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "tiers": {
+          "description": "Tiers are the native price tiers ({price, items_count}), unchanged.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.BundleResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/itchio.Bundle"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.CalendarJam": {
+      "properties": {
+        "end_date": {
+          "type": "string"
+        },
+        "featured": {
+          "type": "integer"
+        },
+        "highlight": {
+          "type": "object"
+        },
+        "hue": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "joined": {
+          "type": "integer"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "voting_end_date": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.Creator": {
+      "properties": {
+        "banner_url": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/itchio.Item"
+          },
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/itchio.Link"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "num_items": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.CreatorResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/itchio.Creator"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.DevlogListing": {
+      "properties": {
+        "next_page_url": {
+          "type": "string"
+        },
+        "num_items": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "path": {
+          "type": "string"
+        },
+        "posts": {
+          "items": {
+            "$ref": "#/definitions/itchio.DevlogPost"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.DevlogPost": {
+      "properties": {
+        "comments": {
+          "type": "string"
+        },
+        "details": {
+          "description": "Details are the card's extra summary lines, e.g. \"1 file\".",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "likes": {
+          "type": "string"
+        },
+        "post_type": {
+          "$ref": "#/definitions/itchio.Link"
+        },
+        "project": {
+          "$ref": "#/definitions/itchio.Link"
+        },
+        "project_id": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.DevlogsResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/itchio.DevlogListing"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.Information": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/itchio.Link"
+          },
+          "type": "array"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.Item": {
+      "properties": {
+        "creator": {
+          "type": "string"
+        },
+        "creator_url": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "genre": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "platforms": {
+          "description": "Platforms are the card's native platform labels (icon titles and the\n\"Play in browser\" flag), in source order, when the card shows them.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price": {
+          "type": "string"
+        },
+        "rating": {
+          "description": "Rating is the card's native rating tooltip, e.g. \"4.96 average rating\nfrom 1944 total ratings\", when the card shows one.",
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamBrowseOptions": {
+      "properties": {
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/itchio.JamFilterGroup"
+          },
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/itchio.BrowseOption"
+          },
+          "type": "array"
+        },
+        "path": {
+          "type": "string"
+        },
+        "sorts": {
+          "items": {
+            "$ref": "#/definitions/itchio.BrowseOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamBrowseOptionsResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/itchio.JamBrowseOptions"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamCalendar": {
+      "properties": {
+        "jams": {
+          "items": {
+            "$ref": "#/definitions/itchio.CalendarJam"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamCalendarResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/itchio.JamCalendar"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamCard": {
+      "properties": {
+        "cover_url": {
+          "type": "string"
+        },
+        "dates": {
+          "items": {
+            "$ref": "#/definitions/itchio.JamDate"
+          },
+          "type": "array"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "hosted_by_text": {
+          "type": "string"
+        },
+        "hosts": {
+          "items": {
+            "$ref": "#/definitions/itchio.Link"
+          },
+          "type": "array"
+        },
+        "ranked": {
+          "type": "boolean"
+        },
+        "results_url": {
+          "type": "string"
+        },
+        "stats": {
+          "items": {
+            "$ref": "#/definitions/itchio.JamStat"
+          },
+          "type": "array"
+        },
+        "timing_text": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamCriterionScore": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "rank": {
+          "type": "string"
+        },
+        "raw_score": {
+          "type": "string"
+        },
+        "score": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamDate": {
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamEntries": {
+      "properties": {
+        "entries_url": {
+          "type": "string"
+        },
+        "generated_on": {
+          "type": "number"
+        },
+        "jam_games": {
+          "items": {
+            "$ref": "#/definitions/itchio.JamEntry"
+          },
+          "type": "array"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamEntriesResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/itchio.JamEntries"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamEntry": {
+      "properties": {
+        "contributors": {
+          "items": {
+            "$ref": "#/definitions/itchio.JamEntryCredit"
+          },
+          "type": "array"
+        },
+        "coolness": {
+          "type": "integer"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "game": {
+          "$ref": "#/definitions/itchio.JamEntryGame"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "rating_count": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamEntryCredit": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamEntryGame": {
+      "properties": {
+        "cover": {
+          "type": "string"
+        },
+        "cover_color": {
+          "type": "string"
+        },
+        "gif_cover": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "platforms": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price": {
+          "type": "string"
+        },
+        "short_text": {
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/definitions/itchio.JamEntryCredit"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "user": {
+          "$ref": "#/definitions/itchio.JamEntryUser"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamEntryUser": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamFilterGroup": {
+      "properties": {
+        "clear_path": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "$ref": "#/definitions/itchio.BrowseOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamListing": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/itchio.JamCard"
+          },
+          "type": "array"
+        },
+        "num_items": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "pagination": {
+          "items": {
+            "$ref": "#/definitions/itchio.Link"
+          },
+          "type": "array"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamListingResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/itchio.JamListing"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamOverview": {
+      "properties": {
+        "banner_url": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "end_date": {
+          "type": "string"
+        },
+        "hosting_links": {
+          "items": {
+            "$ref": "#/definitions/itchio.Link"
+          },
+          "type": "array"
+        },
+        "hosting_text": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "navigation": {
+          "items": {
+            "$ref": "#/definitions/itchio.Link"
+          },
+          "type": "array"
+        },
+        "path": {
+          "type": "string"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "stats": {
+          "items": {
+            "$ref": "#/definitions/itchio.JamOverviewStat"
+          },
+          "type": "array"
+        },
+        "status_text": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "voting_end_date": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamOverviewResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/itchio.JamOverview"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamOverviewStat": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamRankedGame": {
+      "properties": {
+        "cover_url": {
+          "type": "string"
+        },
+        "creators": {
+          "items": {
+            "$ref": "#/definitions/itchio.Link"
+          },
+          "type": "array"
+        },
+        "rank": {
+          "type": "string"
+        },
+        "ranking_text": {
+          "type": "string"
+        },
+        "scores": {
+          "items": {
+            "$ref": "#/definitions/itchio.JamCriterionScore"
+          },
+          "type": "array"
+        },
+        "submission_url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamResultCriterion": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "selected": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamResults": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/itchio.JamRankedGame"
+          },
+          "type": "array"
+        },
+        "num_items": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_label": {
+          "type": "string"
+        },
+        "pagination": {
+          "items": {
+            "$ref": "#/definitions/itchio.Link"
+          },
+          "type": "array"
+        },
+        "path": {
+          "type": "string"
+        },
+        "summary_text": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamResultsOptions": {
+      "properties": {
+        "criteria": {
+          "items": {
+            "$ref": "#/definitions/itchio.JamResultCriterion"
+          },
+          "type": "array"
+        },
+        "jam_url": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamResultsOptionsResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/itchio.JamResultsOptions"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamResultsResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/itchio.JamResults"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamStat": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamSubmission": {
+      "properties": {
+        "creators": {
+          "items": {
+            "$ref": "#/definitions/itchio.Link"
+          },
+          "type": "array"
+        },
+        "game_id": {
+          "type": "integer"
+        },
+        "jam_title": {
+          "type": "string"
+        },
+        "jam_url": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "project_url": {
+          "type": "string"
+        },
+        "ranking_text": {
+          "type": "string"
+        },
+        "results_available": {
+          "type": "boolean"
+        },
+        "results_url": {
+          "type": "string"
+        },
+        "scores": {
+          "items": {
+            "$ref": "#/definitions/itchio.JamCriterionScore"
+          },
+          "type": "array"
+        },
+        "submitted_by_text": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.JamSubmissionResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/itchio.JamSubmission"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.Link": {
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.Listing": {
+      "properties": {
+        "classification": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/itchio.Item"
+          },
+          "type": "array"
+        },
+        "num_items": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.ListingResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/itchio.Listing"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.Project": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "information": {
+          "items": {
+            "$ref": "#/definitions/itchio.Information"
+          },
+          "type": "array"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.ProjectDevlog": {
+      "properties": {
+        "num_items": {
+          "type": "integer"
+        },
+        "posts": {
+          "items": {
+            "$ref": "#/definitions/itchio.ProjectDevlogPost"
+          },
+          "type": "array"
+        },
+        "project_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.ProjectDevlogPost": {
+      "properties": {
+        "author": {
+          "$ref": "#/definitions/itchio.Link"
+        },
+        "date": {
+          "type": "string"
+        },
+        "date_text": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "likes": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.ProjectDevlogResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/itchio.ProjectDevlog"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.ProjectResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/itchio.Project"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.Sale": {
+      "properties": {
+        "actual_price": {
+          "description": "ActualPrice is the native bundle price in the currency's minor unit\n(e.g. 899 for $8.99), when the source sends it.",
+          "type": "integer"
+        },
+        "bundle_price": {
+          "type": "string"
+        },
+        "can_be_bought": {
+          "type": "boolean"
+        },
+        "end_date": {
+          "type": "string"
+        },
+        "ends_text": {
+          "type": "string"
+        },
+        "goal": {
+          "$ref": "#/definitions/itchio.SaleGoal"
+        },
+        "host": {
+          "$ref": "#/definitions/itchio.Link"
+        },
+        "id": {
+          "type": "string"
+        },
+        "includes_text": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/itchio.Item"
+          },
+          "type": "array"
+        },
+        "more_sales": {
+          "items": {
+            "$ref": "#/definitions/itchio.SaleRow"
+          },
+          "type": "array"
+        },
+        "num_items": {
+          "type": "integer"
+        },
+        "path": {
+          "type": "string"
+        },
+        "percent_off": {
+          "type": "string"
+        },
+        "rate_text": {
+          "type": "string"
+        },
+        "regular_text": {
+          "description": "RegularText is the bundle's native \"Regularly ... Save N%\" summary.",
+          "type": "string"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.SaleEvent": {
+      "properties": {
+        "dates": {
+          "type": "string"
+        },
+        "ends_text": {
+          "type": "string"
+        },
+        "num_pages": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "stats": {
+          "description": "Stats is the native results line, e.g. \"1000+ projects on sale match\".",
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.SaleGame": {
+      "properties": {
+        "creator": {
+          "type": "string"
+        },
+        "creator_url": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "discount": {
+          "description": "Discount is the card's native badge, e.g. \"-50%\".",
+          "type": "string"
+        },
+        "genre": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "platforms": {
+          "description": "Platforms are the card's native platform labels (icon titles and the\n\"Play in browser\" flag), in source order, when the card shows them.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price": {
+          "type": "string"
+        },
+        "rating": {
+          "description": "Rating is the card's native rating tooltip, e.g. \"4.96 average rating\nfrom 1944 total ratings\", when the card shows one.",
+          "type": "string"
+        },
+        "sale_path": {
+          "description": "SalePath is the native sale the discount belongs to (/s/{id}/{slug}).",
+          "type": "string"
+        },
+        "sale_url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.SaleGoal": {
+      "properties": {
+        "progress_width": {
+          "description": "ProgressWidth is the native progress-bar width, e.g. \"100%\".",
+          "type": "string"
+        },
+        "stats": {
+          "items": {
+            "$ref": "#/definitions/itchio.SaleStat"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.SaleResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/itchio.Sale"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.SaleRow": {
+      "properties": {
+        "author": {
+          "$ref": "#/definitions/itchio.Link"
+        },
+        "deal_text": {
+          "type": "string"
+        },
+        "end_date": {
+          "type": "string"
+        },
+        "ends_text": {
+          "type": "string"
+        },
+        "goal": {
+          "$ref": "#/definitions/itchio.SaleGoal"
+        },
+        "id": {
+          "type": "string"
+        },
+        "original_price": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "platforms": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price": {
+          "type": "string"
+        },
+        "rate": {
+          "type": "string"
+        },
+        "rate_label": {
+          "type": "string"
+        },
+        "reverse_sale": {
+          "type": "boolean"
+        },
+        "savings": {
+          "type": "string"
+        },
+        "thumbnails": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.SaleStat": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.SalesListing": {
+      "properties": {
+        "editors_picks": {
+          "description": "EditorsPicks is the sales page's native Editor's Picks game list (title,\nurl, user, price, sale_rate, rating, cover, platforms ...), unchanged.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "event": {
+          "$ref": "#/definitions/itchio.SaleEvent"
+        },
+        "games": {
+          "items": {
+            "$ref": "#/definitions/itchio.SaleGame"
+          },
+          "type": "array"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/itchio.SaleRow"
+          },
+          "type": "array"
+        },
+        "num_games": {
+          "type": "integer"
+        },
+        "num_items": {
+          "description": "NumItems counts Items (classic sale and bundle rows). During a site-wide\nsale event itch.io serves an explorer instead: Items is then empty and\nEvent plus Games carry the listing.",
+          "type": "integer"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.SalesResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/itchio.SalesListing"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.SearchFacetGroup": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "$ref": "#/definitions/itchio.SearchFacetValue"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.SearchFacetValue": {
+      "properties": {
+        "active": {
+          "type": "boolean"
+        },
+        "count": {
+          "type": "string"
+        },
+        "facets": {
+          "description": "Facets is the native token to pass back as the facets parameter; empty\nfor a value that is already active or that itch.io offers only to\nlogged-in users (login_required).",
+          "type": "string"
+        },
+        "login_required": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.SearchResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/itchio.SearchResult"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.SearchResult": {
+      "properties": {
+        "active_facets": {
+          "items": {
+            "$ref": "#/definitions/itchio.Link"
+          },
+          "type": "array"
+        },
+        "facet_groups": {
+          "items": {
+            "$ref": "#/definitions/itchio.SearchFacetGroup"
+          },
+          "type": "array"
+        },
+        "facets": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/itchio.Item"
+          },
+          "type": "array"
+        },
+        "jam_state": {
+          "type": "string"
+        },
+        "jam_states": {
+          "items": {
+            "$ref": "#/definitions/itchio.BrowseOption"
+          },
+          "type": "array"
+        },
+        "jams": {
+          "items": {
+            "$ref": "#/definitions/itchio.JamCard"
+          },
+          "type": "array"
+        },
+        "num_items": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "stats_text": {
+          "description": "StatsText is the native match summary, e.g. \"1000+ projects match\".",
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "itchio.TagsResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/itchio/browse": {
+      "get": {
+        "description": "Follow paths from browse options or tag discovery. Supports all nine classifications and native filter/sort combinations with one-based pages. Returns the source order, project cards and native item count; an explicit empty page returns an empty array.",
+        "operationId": "itchio-browse",
+        "parameters": [
+          {
+            "description": "Relative native catalog path, such as /games/top-rated/tag-horror",
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "type": "string",
+            "x-example": "/games/top-rated"
+          },
+          {
+            "default": 1,
+            "description": "Native one-based page",
+            "in": "query",
+            "maximum": 100000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.ListingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse itch.io projects by native filter path",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/browse/options": {
+      "get": {
+        "description": "Returns all visible filter groups, source destination paths, five native sort choices, the current facet values and a tag-discovery reference. Tags form an open vocabulary; suggested tags are not an exhaustive list of creator tags. Follow returned paths to preserve the selected context.",
+        "operationId": "itchio-browse-options",
+        "parameters": [
+          {
+            "description": "Relative native catalog path, such as /games or /tools/newest",
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "type": "string",
+            "x-example": "/games"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.BrowseOptionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover itch.io catalog filters and sorts",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/bundle": {
+      "get": {
+        "description": "Reads one native bundle page (/b/{id}/{slug}) and its complete contents feed: title, hosts, price and regular-price text, tiers, dates, fundraising goal and every included item.",
+        "operationId": "itchio-bundle",
+        "parameters": [
+          {
+            "description": "Native relative bundle path from itchio-sales, e.g. /b/4047/pay-what-you-want-bundle",
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "type": "string",
+            "x-example": "/b/4047/pay-what-you-want-bundle"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.BundleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one itch.io co-op or charity bundle",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/catalogs/{classification}": {
+      "get": {
+        "description": "Reads public itch.io catalog metadata without account keys, purchases or creator administration.",
+        "operationId": "itchio-catalog",
+        "parameters": [
+          {
+            "description": "Website catalog context",
+            "enum": [
+              "games",
+              "tools",
+              "game-assets",
+              "comics",
+              "books",
+              "physical-games",
+              "soundtracks",
+              "game-mods",
+              "misc"
+            ],
+            "in": "path",
+            "name": "classification",
+            "required": true,
+            "type": "string",
+            "x-example": "games"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.ListingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a native itch.io classification index",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/creator": {
+      "get": {
+        "description": "Reads one creator's public profile page (https://creator.itch.io/): display name, banner, profile links and every published project card.",
+        "operationId": "itchio-creator",
+        "parameters": [
+          {
+            "description": "Public creator profile URL, e.g. https://olmewe.itch.io/",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://olmewe.itch.io/"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.CreatorResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an itch.io creator's public page",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/devlogs": {
+      "get": {
+        "description": "Reads one page of itch.io's site-wide devlog feed with the native sort, project-type and post-type filters: post id, title, URL, project, post type, summary, file details, comment and like counts and image.",
+        "operationId": "itchio-devlogs",
+        "parameters": [
+          {
+            "default": "new-and-popular",
+            "description": "Native sort",
+            "enum": [
+              "new-and-popular",
+              "most-recent",
+              "most-popular"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Native project type",
+            "enum": [
+              "games",
+              "game-assets",
+              "physical-games",
+              "tools",
+              "comics",
+              "books"
+            ],
+            "in": "query",
+            "name": "project_type",
+            "type": "string"
+          },
+          {
+            "description": "Native post type",
+            "enum": [
+              "major-update",
+              "postmortems",
+              "game-design",
+              "tech-discussion",
+              "tutorials",
+              "post_type-announcement",
+              "culture",
+              "marketing"
+            ],
+            "in": "query",
+            "name": "post_type",
+            "type": "string"
+          },
+          {
+            "default": 1,
+            "description": "Native one-based page",
+            "in": "query",
+            "maximum": 100000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.DevlogsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse itch.io devlog posts",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/games/top-rated": {
+      "get": {
+        "description": "Reads public itch.io catalog metadata without account keys, purchases or creator administration.",
+        "operationId": "itchio-top-rated",
+        "parameters": [
+          {
+            "default": 1,
+            "description": "Native one-based page",
+            "in": "query",
+            "maximum": 100000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.ListingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a native top-rated games page",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/jams/browse": {
+      "get": {
+        "description": "Follows native timing/voting/featured/participation filters and context-specific sorts. Preserves source cards, host links, dates, display counts, result links, ordering and page links. Explicit empty pages return an empty array. The /jams landing grid supports page1 only and has no pagination field.",
+        "operationId": "itchio-jams-browse",
+        "parameters": [
+          {
+            "default": "/jams/upcoming",
+            "description": "Native relative path from jam options",
+            "in": "query",
+            "name": "path",
+            "type": "string"
+          },
+          {
+            "default": 1,
+            "description": "One-based native page",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.JamListingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse itch.io game jams",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/jams/calendar": {
+      "get": {
+        "description": "Returns every jam in the public calendar payload, preserving source IDs, relative detail URLs, dates, joined counts, hue and optional featured/highlight values. Dates remain source strings. The calendar is a source-selected window, not an exhaustive archive. Participant, duration and featured UI filters operate locally and are not server query parameters.",
+        "operationId": "itchio-jam-calendar",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.JamCalendarResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get itch.io game-jam calendar",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/jams/entries": {
+      "get": {
+        "description": "Resolves the current native submissions JSON URL from the public jam page and returns its full published document. Preserves source ordering, entry and project ID namespaces, generated_on, zero counts, contributor credits and optional project metadata. The upstream UI filters, sorts and paginates this document locally; this endpoint accepts no server-side filter, sort or page parameters. Account, rating and custom private submission data are excluded.",
+        "operationId": "itchio-jams-entries",
+        "parameters": [
+          {
+            "description": "Native relative /jam/slug/entries path linked by a public jam",
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "type": "string",
+            "x-example": "/jam/gmtk-jam-2026/entries"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.JamEntriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read itch.io game-jam submissions",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/jams/options": {
+      "get": {
+        "description": "Returns every visible filter-group value, selected choice, clear-filter path and contextual sort. At /jams returns native landing-page browse links. Follow returned paths without guessing parameter translations. Account, hosting, joining and rating operations are excluded.",
+        "operationId": "itchio-jams-options",
+        "parameters": [
+          {
+            "default": "/jams/upcoming",
+            "description": "Native relative jam destination",
+            "in": "query",
+            "name": "path",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.JamBrowseOptionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover itch.io game-jam filters and sorts",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/jams/overview": {
+      "get": {
+        "description": "Returns the jam's native identity, date strings, optional voting deadline, hosting credits/links, description text, status text, banner, display statistics and navigation. Preserves upcoming, active, voting and finished page metadata without computing a phase or countdown. Account and participation actions are excluded.",
+        "operationId": "itchio-jams-overview",
+        "parameters": [
+          {
+            "description": "Native relative /jam/slug destination from jam browse",
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "type": "string",
+            "x-example": "/jam/godot-wild-jam-99"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.JamOverviewResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read itch.io game-jam overview",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/jams/results": {
+      "get": {
+        "description": "Reads a published per-criterion ranking page. Criteria must belong to the selected jam's live discovery menu. Preserves native ties, rank text, adjusted/raw score strings (including n/a), creator credits, submission links and relative pagination. No derived rankings or account actions.",
+        "operationId": "itchio-jams-results",
+        "parameters": [
+          {
+            "description": "Relative result destination from jam results options",
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "type": "string",
+            "x-example": "/jam/gmtk-jam-2026/results"
+          },
+          {
+            "default": 1,
+            "description": "One-based native page",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.JamResultsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read itch.io game-jam results",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/jams/results/options": {
+      "get": {
+        "description": "Returns every visible criterion label and native results path for one jam, including the default/primary selection. Criteria are host-defined and may include manual rankings or Overall. Use a root /jam/slug/results path linked from jam browse. Hidden or unpublished results are unavailable.",
+        "operationId": "itchio-jams-results-options",
+        "parameters": [
+          {
+            "description": "Root relative /jam/slug/results destination",
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "type": "string",
+            "x-example": "/jam/gmtk-jam-2026/results"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.JamResultsOptionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover itch.io game-jam ranking criteria",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/jams/submission": {
+      "get": {
+        "description": "Returns the public submission's project/jam identity, title, summary, submitter credits and published per-criterion rank/score/raw-score strings. Preserves n/a manual scores and source ordering. results_available:false means the anonymous page provides no published score table; it does not assert that private or future results do not exist. Individual votes, comments, arbitrary custom answers, judge feedback and account actions are excluded.",
+        "operationId": "itchio-jams-submission",
+        "parameters": [
+          {
+            "description": "Native relative /jam/slug/rate/project-id link from entries or results",
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "type": "string",
+            "x-example": "/jam/gmtk-jam-2026/rate/4794047"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.JamSubmissionResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read itch.io jam submission metadata and scores",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/project": {
+      "get": {
+        "description": "Returns source project ID, title, summary, project description, cover URL and every available More information row/link. Uses public HTTPS creator.itch.io project pages only; source schema metadata provides title fallback. Download instructions, community text, credentials and account/purchase/download requests are excluded.",
+        "operationId": "itchio-project",
+        "parameters": [
+          {
+            "description": "Public HTTPS creator.itch.io/project URL without query or fragment",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://olmewe.itch.io/veadotube-mini"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.ProjectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get itch.io public project details",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/project/data": {
+      "get": {
+        "description": "Reads the project's own compact public data.json (id, title, price, suggested price, original price and sale when discounted, authors, tags, screenshots, cover image and links) unchanged, after checking that it belongs to the requested project.",
+        "operationId": "itchio-project-data",
+        "parameters": [
+          {
+            "description": "Public HTTPS creator.itch.io project URL",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://olmewe.itch.io/veadotube-mini"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.TagsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an itch.io project's public data.json",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/project/devlog": {
+      "get": {
+        "description": "Reads one public project's devlog list (rendered in full on one page): each post's title, URL, date, author, likes, summary and image.",
+        "operationId": "itchio-project-devlog",
+        "parameters": [
+          {
+            "description": "Public HTTPS creator.itch.io project URL",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://olmewe.itch.io/veadotube-mini"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.ProjectDevlogResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List an itch.io project's devlog posts",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/sale": {
+      "get": {
+        "description": "Reads one native sale or bundle-offer page (/s/{id}/{slug}): title, host, discount text, bundle price, start/end dates, purchasable flag, included project cards, fundraising goal and the page's other sales.",
+        "operationId": "itchio-sale",
+        "parameters": [
+          {
+            "description": "Native relative sale path from itchio-sales, e.g. /s/215259/autumn-sale",
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "type": "string",
+            "x-example": "/s/225586/pugs-sale"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.SaleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one itch.io sale",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/sales": {
+      "get": {
+        "description": "Reads the native sales, bundles or co-op bundles listing with the Goals filter: each promotion's id, type, title, path, author, discount, deal text, prices, end date, platforms, thumbnails and fundraising goal, plus the sales page's Editor's Picks. During site-wide sale events (such as Black Friday) itch.io replaces the default sales listing with a sale explorer; the response then carries the event header and its discounted project cards in event and games, and items is empty.",
+        "operationId": "itchio-sales",
+        "parameters": [
+          {
+            "default": "sales",
+            "description": "Native listing type",
+            "enum": [
+              "sales",
+              "bundles",
+              "co-op"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "default": "all",
+            "description": "Native Goals filter",
+            "enum": [
+              "all",
+              "with-goal"
+            ],
+            "in": "query",
+            "name": "goal",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.SalesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List itch.io sales and bundles",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/search": {
+      "get": {
+        "description": "Reads one anonymous itch.io search results page: project cards (or jam cards for type=jams), the native match summary, active facet and every visible facet group with counts and the token to filter by. One facet at a time; combining/excluding facets needs an itch.io login and is not offered. Search is relevance-ranked and not an exhaustive listing.",
+        "operationId": "itchio-search",
+        "parameters": [
+          {
+            "description": "Search text, 1-200 characters",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "celeste"
+          },
+          {
+            "default": "projects",
+            "description": "Native result type",
+            "enum": [
+              "projects",
+              "jams"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "One native facet token from facet_groups, e.g. c.1, tg.platformer, p.web, m.free, ai.gfx (type=projects only)",
+            "in": "query",
+            "name": "facets",
+            "type": "string"
+          },
+          {
+            "description": "Native jam state (type=jams only)",
+            "enum": [
+              "before",
+              "during_submit",
+              "during_voting",
+              "finished"
+            ],
+            "in": "query",
+            "name": "jam_state",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.SearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search itch.io projects or jams",
+        "tags": [
+          "itchio"
+        ]
+      }
+    },
+    "/itchio/tags/{classification}": {
+      "get": {
+        "description": "Reads public itch.io catalog metadata without account keys, purchases or creator administration.",
+        "operationId": "itchio-tags",
+        "parameters": [
+          {
+            "description": "Website catalog context",
+            "enum": [
+              "games",
+              "tools",
+              "game-assets",
+              "comics",
+              "books",
+              "physical-games",
+              "soundtracks",
+              "game-mods",
+              "misc"
+            ],
+            "in": "path",
+            "name": "classification",
+            "required": true,
+            "type": "string",
+            "x-example": "games"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/itchio.TagsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get native itch.io picker options",
+        "tags": [
+          "itchio"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "itchio"
+    }
+  ]
+}
