@@ -1,0 +1,952 @@
+{
+  "platform": "itchio",
+  "operationCount": 22,
+  "operationIds": [
+    "itchio-browse",
+    "itchio-browse-options",
+    "itchio-bundle",
+    "itchio-catalog",
+    "itchio-creator",
+    "itchio-devlogs",
+    "itchio-jam-calendar",
+    "itchio-jams-browse",
+    "itchio-jams-entries",
+    "itchio-jams-options",
+    "itchio-jams-overview",
+    "itchio-jams-results",
+    "itchio-jams-results-options",
+    "itchio-jams-submission",
+    "itchio-project",
+    "itchio-project-data",
+    "itchio-project-devlog",
+    "itchio-sale",
+    "itchio-sales",
+    "itchio-search",
+    "itchio-tags",
+    "itchio-top-rated"
+  ],
+  "methods": {
+    "browse": "itchio-browse",
+    "browse_options": "itchio-browse-options",
+    "bundle": "itchio-bundle",
+    "catalog": "itchio-catalog",
+    "creator": "itchio-creator",
+    "devlogs": "itchio-devlogs",
+    "top_rated": "itchio-top-rated",
+    "jams_browse": "itchio-jams-browse",
+    "jam_calendar": "itchio-jam-calendar",
+    "jams_entries": "itchio-jams-entries",
+    "jams_options": "itchio-jams-options",
+    "jams_overview": "itchio-jams-overview",
+    "jams_results": "itchio-jams-results",
+    "jams_results_options": "itchio-jams-results-options",
+    "jams_submission": "itchio-jams-submission",
+    "project": "itchio-project",
+    "project_data": "itchio-project-data",
+    "project_devlog": "itchio-project-devlog",
+    "sale": "itchio-sale",
+    "sales": "itchio-sales",
+    "search": "itchio-search",
+    "tags": "itchio-tags"
+  },
+  "operations": {
+    "itchio-browse": {
+      "id": "itchio-browse",
+      "method": "GET",
+      "path": "/itchio/browse",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Relative native catalog path, such as /games/top-rated/tag-horror",
+          "in": "query",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "/games/top-rated"
+        },
+        {
+          "default": 1,
+          "description": "Native one-based page",
+          "in": "query",
+          "maximum": 100000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-browse-options": {
+      "id": "itchio-browse-options",
+      "method": "GET",
+      "path": "/itchio/browse/options",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Relative native catalog path, such as /games or /tools/newest",
+          "in": "query",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "/games"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-bundle": {
+      "id": "itchio-bundle",
+      "method": "GET",
+      "path": "/itchio/bundle",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native relative bundle path from itchio-sales, e.g. /b/4047/pay-what-you-want-bundle",
+          "in": "query",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "/b/4047/pay-what-you-want-bundle"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-catalog": {
+      "id": "itchio-catalog",
+      "method": "GET",
+      "path": "/itchio/catalogs/{classification}",
+      "pathParams": [
+        "classification"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Website catalog context",
+          "enum": [
+            "games",
+            "tools",
+            "game-assets",
+            "comics",
+            "books",
+            "physical-games",
+            "soundtracks",
+            "game-mods",
+            "misc"
+          ],
+          "in": "path",
+          "name": "classification",
+          "required": true,
+          "type": "string",
+          "x-example": "games"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-creator": {
+      "id": "itchio-creator",
+      "method": "GET",
+      "path": "/itchio/creator",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Public creator profile URL, e.g. https://olmewe.itch.io/",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://olmewe.itch.io/"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-devlogs": {
+      "id": "itchio-devlogs",
+      "method": "GET",
+      "path": "/itchio/devlogs",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "new-and-popular",
+            "most-recent",
+            "most-popular"
+          ]
+        },
+        {
+          "name": "project_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "games",
+            "game-assets",
+            "physical-games",
+            "tools",
+            "comics",
+            "books"
+          ]
+        },
+        {
+          "name": "post_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "major-update",
+            "postmortems",
+            "game-design",
+            "tech-discussion",
+            "tutorials",
+            "post_type-announcement",
+            "culture",
+            "marketing"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "new-and-popular",
+          "description": "Native sort",
+          "enum": [
+            "new-and-popular",
+            "most-recent",
+            "most-popular"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Native project type",
+          "enum": [
+            "games",
+            "game-assets",
+            "physical-games",
+            "tools",
+            "comics",
+            "books"
+          ],
+          "in": "query",
+          "name": "project_type",
+          "type": "string"
+        },
+        {
+          "description": "Native post type",
+          "enum": [
+            "major-update",
+            "postmortems",
+            "game-design",
+            "tech-discussion",
+            "tutorials",
+            "post_type-announcement",
+            "culture",
+            "marketing"
+          ],
+          "in": "query",
+          "name": "post_type",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "Native one-based page",
+          "in": "query",
+          "maximum": 100000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-top-rated": {
+      "id": "itchio-top-rated",
+      "method": "GET",
+      "path": "/itchio/games/top-rated",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": 1,
+          "description": "Native one-based page",
+          "in": "query",
+          "maximum": 100000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-jams-browse": {
+      "id": "itchio-jams-browse",
+      "method": "GET",
+      "path": "/itchio/jams/browse",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "/jams/upcoming",
+          "description": "Native relative path from jam options",
+          "in": "query",
+          "name": "path",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "One-based native page",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-jam-calendar": {
+      "id": "itchio-jam-calendar",
+      "method": "GET",
+      "path": "/itchio/jams/calendar",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-jams-entries": {
+      "id": "itchio-jams-entries",
+      "method": "GET",
+      "path": "/itchio/jams/entries",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native relative /jam/slug/entries path linked by a public jam",
+          "in": "query",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "/jam/gmtk-jam-2026/entries"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-jams-options": {
+      "id": "itchio-jams-options",
+      "method": "GET",
+      "path": "/itchio/jams/options",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "/jams/upcoming",
+          "description": "Native relative jam destination",
+          "in": "query",
+          "name": "path",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-jams-overview": {
+      "id": "itchio-jams-overview",
+      "method": "GET",
+      "path": "/itchio/jams/overview",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native relative /jam/slug destination from jam browse",
+          "in": "query",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "/jam/godot-wild-jam-99"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-jams-results": {
+      "id": "itchio-jams-results",
+      "method": "GET",
+      "path": "/itchio/jams/results",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Relative result destination from jam results options",
+          "in": "query",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "/jam/gmtk-jam-2026/results"
+        },
+        {
+          "default": 1,
+          "description": "One-based native page",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-jams-results-options": {
+      "id": "itchio-jams-results-options",
+      "method": "GET",
+      "path": "/itchio/jams/results/options",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Root relative /jam/slug/results destination",
+          "in": "query",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "/jam/gmtk-jam-2026/results"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-jams-submission": {
+      "id": "itchio-jams-submission",
+      "method": "GET",
+      "path": "/itchio/jams/submission",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native relative /jam/slug/rate/project-id link from entries or results",
+          "in": "query",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "/jam/gmtk-jam-2026/rate/4794047"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-project": {
+      "id": "itchio-project",
+      "method": "GET",
+      "path": "/itchio/project",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Public HTTPS creator.itch.io/project URL without query or fragment",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://olmewe.itch.io/veadotube-mini"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-project-data": {
+      "id": "itchio-project-data",
+      "method": "GET",
+      "path": "/itchio/project/data",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Public HTTPS creator.itch.io project URL",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://olmewe.itch.io/veadotube-mini"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-project-devlog": {
+      "id": "itchio-project-devlog",
+      "method": "GET",
+      "path": "/itchio/project/devlog",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Public HTTPS creator.itch.io project URL",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://olmewe.itch.io/veadotube-mini"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-sale": {
+      "id": "itchio-sale",
+      "method": "GET",
+      "path": "/itchio/sale",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native relative sale path from itchio-sales, e.g. /s/215259/autumn-sale",
+          "in": "query",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "/s/225586/pugs-sale"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-sales": {
+      "id": "itchio-sales",
+      "method": "GET",
+      "path": "/itchio/sales",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "sales",
+            "bundles",
+            "co-op"
+          ]
+        },
+        {
+          "name": "goal",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "with-goal"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "sales",
+          "description": "Native listing type",
+          "enum": [
+            "sales",
+            "bundles",
+            "co-op"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "default": "all",
+          "description": "Native Goals filter",
+          "enum": [
+            "all",
+            "with-goal"
+          ],
+          "in": "query",
+          "name": "goal",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-search": {
+      "id": "itchio-search",
+      "method": "GET",
+      "path": "/itchio/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "projects",
+            "jams"
+          ]
+        },
+        {
+          "name": "facets",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "jam_state",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "before",
+            "during_submit",
+            "during_voting",
+            "finished"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search text, 1-200 characters",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "celeste"
+        },
+        {
+          "default": "projects",
+          "description": "Native result type",
+          "enum": [
+            "projects",
+            "jams"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "One native facet token from facet_groups, e.g. c.1, tg.platformer, p.web, m.free, ai.gfx (type=projects only)",
+          "in": "query",
+          "name": "facets",
+          "type": "string"
+        },
+        {
+          "description": "Native jam state (type=jams only)",
+          "enum": [
+            "before",
+            "during_submit",
+            "during_voting",
+            "finished"
+          ],
+          "in": "query",
+          "name": "jam_state",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "itchio-tags": {
+      "id": "itchio-tags",
+      "method": "GET",
+      "path": "/itchio/tags/{classification}",
+      "pathParams": [
+        "classification"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Website catalog context",
+          "enum": [
+            "games",
+            "tools",
+            "game-assets",
+            "comics",
+            "books",
+            "physical-games",
+            "soundtracks",
+            "game-mods",
+            "misc"
+          ],
+          "in": "path",
+          "name": "classification",
+          "required": true,
+          "type": "string",
+          "x-example": "games"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
